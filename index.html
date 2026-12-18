@@ -73,17 +73,17 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;border
 .pack-clock{font-size:15px;font-weight:900;color:#ff7777;font-variant-numeric:tabular-nums;margin-top:7px}
 /* Card thumbnails, pack reveal and rarity palette */
 .thumb{width:100%;height:92px;object-fit:cover;border-radius:8px;background:linear-gradient(135deg,#462071,#111);display:block;margin-bottom:8px;border:1px solid #ffffff35}
-.thumb-fallback{height:92px;border-radius:8px;margin-bottom:8px;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle,#6533a0,#170d2a);border:1px solid #ffffff30}
+.thumb-fallback{height:92px;border-radius:8px;margin-bottom:8px;display:grid;place-items:center;text-align:center;padding:8px;box-sizing:border-box;font-size:10px;font-weight:800;letter-spacing:.12em;color:#9b7777;background:linear-gradient(145deg,#160909,#050505);border:1px dashed #633333}
 .tier-label{display:inline-block;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:950;border:1px solid #ffffff40}
 .mythic-glow{color:inherit!important;text-shadow:none!important;animation:none!important}
 .levels .mythic-level{color:#fff!important;background:#000!important;border-color:#000!important;text-shadow:none!important}
 .modal{display:none;position:fixed;inset:0;z-index:20;background:#05020deF;backdrop-filter:blur(10px);padding:18px;overflow:auto;align-items:center;justify-content:center}
 .modal.show{display:flex;animation:modalFade .28s ease both;overscroll-behavior:contain}.modalbox{width:min(900px,100%);background:radial-gradient(ellipse at 50% 0%,#4b0808 0%,#110303 58%);border:1px solid #ff4545;border-radius:18px;padding:18px;box-shadow:0 0 60px #ff171766;animation:packPop .55s cubic-bezier(.2,1.4,.4,1) both}
 .modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.pack-burst{text-align:center;font-weight:1000;letter-spacing:.22em;color:#ff7777;text-shadow:0 0 8px #ff2222,0 0 24px #ff0000;animation:burstPulse 1s ease-in-out infinite alternate;margin:2px 0 15px}.revealgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;perspective:1000px}
+.pack-burst{text-align:center;font-weight:1000;letter-spacing:.22em;color:#ff7777;text-shadow:0 0 8px #ff2222,0 0 24px #ff0000;animation:burstPulse 1s ease-in-out infinite alternate;margin:2px 0 15px}.revealgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;perspective:1000px}
 .reveal-card{background:#000;border:1px solid #333;border-radius:12px;padding:8px;opacity:0;transform:translateY(20px) rotateY(70deg);animation:flipIn .75s cubic-bezier(.2,.9,.25,1.3) forwards;min-width:0;backface-visibility:hidden}
 .reveal-card:nth-child(2){animation-delay:.2s}.reveal-card:nth-child(3){animation-delay:.4s}.reveal-card:nth-child(4){animation-delay:.6s}.reveal-card:nth-child(5){animation-delay:.8s}
-.reveal-card img{width:100%;height:82px;object-fit:cover;border-radius:7px}.reveal-card .fallback{height:82px;display:grid;place-items:center;font-size:30px;background:#000;border-radius:7px}
+.reveal-card img{width:100%;height:82px;object-fit:cover;border-radius:7px}.reveal-card .fallback{height:82px;display:grid;place-items:center;text-align:center;padding:6px;box-sizing:border-box;font-size:9px;font-weight:800;letter-spacing:.1em;color:#9b7777;background:#080505;border:1px dashed #633333;border-radius:7px}
 .reveal-card b{display:block;font-size:12px;margin-top:7px;overflow-wrap:anywhere}.reveal-card small{font-size:10px;color:#cbb8e4}
 @keyframes modalFade{from{opacity:0}to{opacity:1}}
 @keyframes packRevealIn{0%{opacity:0;transform:translateY(70px) scale(.78) rotateX(16deg)}65%{opacity:1;transform:translateY(-7px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}
@@ -108,7 +108,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;border
 .hero-shine{position:relative}.hero-shine:after{content:"";position:absolute;inset:-80% -40%;background:linear-gradient(110deg,transparent 42%,#ffffff33 50%,transparent 58%);animation:shine 3.4s linear infinite;pointer-events:none}
 @keyframes shine{from{transform:translateX(-55%)}to{transform:translateX(55%)}}
 
-@media(max-width:650px){.revealgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.reveal-card:last-child{grid-column:auto;width:auto;justify-self:stretch}}
+@media(max-width:650px){#packModal .revealgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#packModal .reveal-card{grid-column:span 2;min-height:0}#packModal .reveal-card:nth-child(4){grid-column:2/span 2}#packModal .reveal-card:nth-child(5){grid-column:4/span 2}}
 @media(prefers-reduced-motion:reduce){.modal.show,.modalbox,.pack-burst,.reveal-card,.hero-shine:after{animation:none!important;transition:none!important}.reveal-card{opacity:1;transform:none}}
 @media(max-width:1050px){.grid{grid-template-columns:220px minmax(280px,1fr)}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.rightcol .panel{margin:0}}
 
@@ -116,8 +116,8 @@ nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;border
 .quick-pack-art{width:43px;height:48px;flex:none;border:1px solid #ff7777;border-radius:8px;background:#000;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #050505,0 0 14px #ff222244;animation:packFloat 2.8s ease-in-out infinite}
 .quick-pack-art span{font-size:23px;color:#ffe08a;text-shadow:0 0 10px #fff}
 .quick-pack-info{display:flex;flex-direction:column;min-width:0;flex:1}.quick-pack-info b{font-size:12px;color:#fff;letter-spacing:.05em}.quick-pack-info small{font-size:11px;color:#ffaaaa;font-variant-numeric:tabular-nums}.quick-open{white-space:nowrap;background:linear-gradient(110deg,#780000,#e00000);border-color:#ff6666;padding:9px 12px}
-.hero-thumb{width:100%;height:100%;object-fit:cover;border-radius:10px;position:absolute;inset:0;z-index:0;opacity:.58}.card-inner.has-thumb .demon-art{display:none}.card-inner.has-thumb{background:#100707}.card-top,.card-bottom{z-index:2}.card-inner.has-thumb .card-name,.card-inner.has-thumb .rank,.card-inner.has-thumb .tag{background:#100707dd;border-radius:6px;padding:3px 6px}
-.reveal-card img{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px}.reveal-card .fallback{height:110px;display:grid;place-items:center;font-size:35px;background:#250b0b;border-radius:8px;margin-bottom:8px}
+.hero-thumb{width:100%;height:100%;object-fit:cover;border-radius:10px;position:absolute;inset:0;z-index:0;opacity:1}.card-inner.has-thumb .demon-art{display:none}.card-inner:not(.has-thumb) .demon-art{display:grid;place-items:center;min-height:150px;font-size:12px;letter-spacing:.12em;color:#9b7777;text-shadow:none;filter:none}.card-inner.has-thumb{background:#100707}.card-top,.card-bottom{z-index:2}.card-inner.has-thumb .card-name,.card-inner.has-thumb .rank,.card-inner.has-thumb .tag{background:#100707dd;border-radius:6px;padding:3px 6px}
+.reveal-card img{width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;background:#080808}.reveal-card .fallback{height:110px;display:grid;place-items:center;font-size:35px;background:#250b0b;border-radius:8px;margin-bottom:8px}
 @media(max-width:900px){header{flex-wrap:wrap}.quick-pack{order:3;width:100%}nav{order:4;width:100%}}
 
 @media(max-width:700px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.leftcol,.rightcol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rightcol{grid-column:auto}.rollstage{min-height:420px}.topline{align-items:flex-start;flex-direction:column}}
@@ -144,11 +144,13 @@ html.loading-lock,body.loading-lock{overflow:hidden!important;height:100%;oversc
  #packModal .modalbox{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;padding:11px;border-radius:14px;animation:packRevealIn .62s cubic-bezier(.16,.9,.25,1) both}
  #packModal .modalhead{margin-bottom:7px}
  #packModal .pack-burst{font-size:11px;letter-spacing:.12em;margin:0 0 8px}
- #packModal .revealgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
- #packModal .reveal-card{padding:5px;border-radius:8px}
- #packModal .reveal-card img,#packModal .reveal-card .fallback{height:48px}
- #packModal .reveal-card b{font-size:10px;margin-top:4px}
- #packModal .reveal-card small{font-size:8px;line-height:1.2}
+ #packModal .revealgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ #packModal .reveal-card{grid-column:span 2;padding:8px;border-radius:10px;min-height:0}
+ #packModal .reveal-card:nth-child(4){grid-column:2/span 2}
+ #packModal .reveal-card:nth-child(5){grid-column:4/span 2}
+ #packModal .reveal-card img{height:clamp(76px,22vw,126px);object-fit:cover}#packModal .reveal-card .fallback{height:clamp(76px,22vw,126px)}
+ #packModal .reveal-card b{font-size:clamp(11px,2.8vw,14px);margin-top:6px}
+ #packModal .reveal-card small{font-size:clamp(9px,2.2vw,11px);line-height:1.25}
  #packModal .exit-pack{width:100%;margin-top:8px;padding:9px}
 }
 </style>
@@ -207,7 +209,7 @@ html.loading-lock,body.loading-lock{overflow:hidden!important;height:100%;oversc
     <div class="event"><div class="snow">❄</div><div class="eyebrow">Seasonal editions</div><h2 id="eventTitle">LIMITED EDITIONS</h2><p id="eventText">Special card editions stay in your collection permanently.</p><div class="event-countdown" id="christmasCountdown" aria-live="polite">Christmas event: checking date…</div><p class="muted">December 25 only · Presents replace packs automatically.</p></div>
     <div class="panel rollstage">
      <div class="eyebrow">Your latest pull</div>
-     <div class="card" id="heroCard"><div class="card-inner"><div class="card-top"><span class="tag" id="heroRarity">READY TO ROLL</span><div class="rank" id="heroRank">AREDL RANK —</div></div><div class="demon-art" id="heroArt">👾</div><div class="card-bottom"><div class="card-name" id="heroName">???</div><div id="heroMeta" class="rank">Your next demon awaits.</div></div></div></div>
+     <div class="card" id="heroCard"><div class="card-inner"><div class="card-top"><span class="tag" id="heroRarity">READY TO ROLL</span><div class="rank" id="heroRank">AREDL RANK —</div></div><div class="demon-art" id="heroArt">LEVEL THUMBNAIL</div><div class="card-bottom"><div class="card-name" id="heroName">???</div><div id="heroMeta" class="rank">Your next demon awaits.</div></div></div></div>
      <div class="roll-result" id="resultText">Ready when you are.</div>
      <button class="rollbtn" id="rollBtn">✦ OPEN A 5-CARD PACK</button>
      <div class="muted" style="font-size:12px;margin-top:10px">One pack every 5 minutes · 5 cards per pack · storage limit: 10 packs</div>
@@ -452,7 +454,7 @@ function showCard(card){
  const inner=$('heroCard').querySelector('.card-inner');const existing=inner.querySelector('.hero-thumb');if(existing)existing.remove();inner.classList.remove('has-thumb');if(card.thumbnail){const img=document.createElement('img');img.className='hero-thumb';img.alt=card.name+' thumbnail';img.src=card.thumbnail;img.onerror=()=>{img.remove();inner.classList.remove('has-thumb');};inner.prepend(img);inner.classList.add('has-thumb');}else if(levels.length)hydrateThumbnail(card);
  $('heroRarity').textContent=card.rarity.toUpperCase();$('heroRank').textContent='AREDL RANK #'+fmt(card.rank)+(card.demo?' · DEMO DATA':'');
  $('heroName').textContent=card.name;$('heroMeta').textContent=card.rarity+' · '+card.variant+' · '+fmtMult(card.multiplier)+' · '+fmt(card.points)+' pts';
- $('heroArt').textContent=card.variant==='Christmas Edition'?'🎄':card.variant==='Rainbow'?'🌈':card.variant==='Diamond'?'💎':card.variant==='Gold'?'👑':'👾';
+ $('heroArt').textContent=card.thumbnail?'':'LEVEL THUMBNAIL';
  $('resultText').textContent='You collected a '+card.rarity+' '+card.variant+' card!';
  $('heroCard').style.filter='none';
 }
@@ -460,9 +462,14 @@ function roll(){
  rolls++;const card=rollOne();showCard(card);save();renderStats();renderLatest();renderCollection();if(playerName)savePlayer();renderLeaderboard();
 }
 function cardVisual(card,compact=false){
- const symbol=card.variant==='Christmas Edition'?'🎄':card.variant==='Rainbow'?'🌈':card.variant==='Diamond'?'💎':card.variant==='Gold'?'👑':'👾';
- const img=card.thumbnail?`<img class="${compact?'reveal-thumb':'thumb'}" src="${esc(card.thumbnail)}" alt="${esc(card.name)} thumbnail" loading="eager" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';
- return `${img}<div class="${compact?'fallback':'thumb-fallback'}" ${card.thumbnail?'style="display:none"':''}>${symbol}</div>`;
+ // Card art must come from the matching AREDL level record, never from the pack's demon emblem.
+ const level=levels.find(item=>String(item.id)===String(card.id));
+ const source=level?.thumbnail||card.thumbnail||findThumbnailInObject(level?.raw)||findThumbnailInObject(card.raw)||'';
+ const imageClass=compact?'reveal-thumb':'thumb';
+ const fallbackClass=compact?'fallback':'thumb-fallback';
+ const img=source?`<img class="${imageClass}" src="${esc(source)}" alt="${esc(card.name)} level thumbnail" loading="eager" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';
+ const fallback=source?'LEVEL THUMBNAIL UNAVAILABLE':'WAITING FOR LEVEL THUMBNAIL';
+ return `${img}<div class="${fallbackClass}" ${source?'style="display:none"':''}>${fallback}</div>`;
 }
 function youtubeId(url){
  if(!url)return null;
@@ -540,9 +547,13 @@ async function openPack(){
   packCount--;rolls+=5;
   const drops=Array.from({length:5},()=>rollOne());
   packHistory.unshift({summary:drops.map(c=>c.name).slice(0,2).join(', ')+(drops.length>2?' +3 more':''),date:Date.now()});packHistory=packHistory.slice(0,8);
-  // Never hold the reveal while remote thumbnails load. Missing art gets hydrated in the background.
+  // Try to fetch missing level artwork for these five cards before drawing the reveal.
+  // Cap the wait so a slow or unavailable thumbnail endpoint never blocks pack opening.
   const uniqueMissing=[...new Map(drops.filter(c=>!c.thumbnail&&!String(c.id).startsWith('demo-')).map(c=>[String(c.id),c])).values()];
-  uniqueMissing.forEach(c=>hydrateThumbnail(c));
+  if(uniqueMissing.length){
+   const thumbnailWork=Promise.allSettled(uniqueMissing.map(c=>hydrateThumbnail(c)));
+   await Promise.race([thumbnailWork,new Promise(resolve=>setTimeout(resolve,6500))]);
+  }
   $('revealedCards').innerHTML=drops.map((c,i)=>`<div class="reveal-card ${variantClass(c)}" style="--reveal-delay:${i*150}ms">${cardVisual(c,true)}<b>${esc(c.name)}</b><small>#${fmt(c.rank)} · ${esc(c.rarity)}</small><br><small>${esc(c.variant)} · ${fmtMult(c.multiplier)}</small><br><small class="good">${fmt(cardPoints(c))} pts</small><br><small>Your copy #${fmt(c.localCopies||1)}</small></div>`).join('');
   showCard(drops[0]);save();renderStats();renderLatest();renderCollection();if(playerName)savePlayer();renderLeaderboard();savePackState();renderPackUI();
   await playPackTear();
@@ -720,6 +731,13 @@ setInterval(updatePackTimer,1000);safeStartupStep('event countdown',()=>updateCh
 }
 
 @keyframes packCardBlackIn{0%{opacity:0;transform:translateY(28px) rotateY(100deg) scale(.88)}70%{opacity:1;transform:translateY(-4px) rotateY(-8deg) scale(1.02)}100%{opacity:1;transform:none}}
+#packModal .revealgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:stretch}
+#packModal .reveal-card{grid-column:span 2;min-width:0;min-height:0;padding:10px}
+#packModal .reveal-card:nth-child(4){grid-column:2/span 2}
+#packModal .reveal-card:nth-child(5){grid-column:4/span 2}
+#packModal .reveal-card img,#packModal .reveal-card .fallback{width:100%;height:clamp(90px,16vw,150px);object-fit:cover;border-radius:8px}
+#packModal .reveal-card b{font-size:clamp(12px,1.35vw,16px);line-height:1.2}
+#packModal .reveal-card small{font-size:clamp(10px,1vw,12px);line-height:1.3}
 #packModal .reveal-card{background:#000!important;border-color:#3b1717!important;animation-name:packCardBlackIn!important}
 #mainPackArt .pack-shell,#swipePackArt .pack-shell{background:#000!important;border-color:#111!important}
 @media(prefers-reduced-motion:reduce){#packModal .reveal-card,#packModal .modalbox,#packModal .pack-burst{animation-duration:.45s!important;animation-iteration-count:1!important}}
